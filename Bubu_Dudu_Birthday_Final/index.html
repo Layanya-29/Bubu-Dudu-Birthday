@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe8f0">
+  <title>For Dudu — A Birthday Surprise</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Special gift reveal styling */
+    #gift-screen .gift-art.gift-box-large {
+      font-size: clamp(145px, 24vw, 230px);
+      line-height: 1.15;
+      margin: 12px auto 24px;
+      filter: drop-shadow(0 16px 18px rgba(190, 75, 115, 0.22));
+      animation: gift-box-bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes gift-box-bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.04); }
+    }
+
+    /* Gift reveal page only */
+    #gift-open-screen {
+      background: #2b1715;
+      border-radius: 30px;
+      color: #fff1e9;
+      min-height: 75vh;
+    }
+
+    #gift-open-screen .card {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      color: #fff1e9;
+    }
+
+    #gift-open-screen .eyebrow,
+    #gift-open-screen .lead {
+      color: #f8c6c8;
+    }
+
+    #gift-open-screen h1 {
+      color: #ffb7c7;
+    }
+
+    #gift-open-screen .gift-reveal-video {
+      width: min(100%, 560px);
+      margin: 12px auto 22px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    #gift-open-screen .gift-reveal-video .scene-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: 0;
+      border-radius: 20px;
+    }
+
+    #gift-open-screen .sparkles {
+      color: #ffbdc9;
+    }
+
+    /* Birthday bathroom reveal */
+    #bathroom-screen .card {
+      width: min(96vw, 850px);
+      min-height: 0;
+      padding: clamp(22px, 4vw, 42px);
+      background: radial-gradient(circle at 50% 20%, #fff8f1 0%, #ffe9e8 48%, #fbd6e3 100%);
+      border: 5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 22px 65px rgba(183, 94, 125, 0.16);
+    }
+
+    #bathroom-screen .bathroom-video {
+      width: min(88vw, 650px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border: 0;
+      border-radius: 24px;
+      background: transparent;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    #bathroom-screen .bathroom-video .scene-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      border-radius: 24px;
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 560px) {
+      #bathroom-screen .bathroom-video {
+        width: 88vw;
+      }
+    }
+
+    /* 1. Birthday GIF slightly bigger */
+    #birthday-screen .birthday-video {
+      width: min(82vw, 410px);
+      max-width: 410px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #birthday-screen .birthday-video .scene-video {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* 3, 4, 5. Remove white frames and enlarge GIFs */
+    #special-gift-screen .video-frame,
+    #hug-screen .video-frame,
+    #more-gifts-screen .video-frame {
+      width: min(88vw, 520px);
+      max-width: 520px;
+      height: auto;
+      aspect-ratio: auto;
+      margin: 12px auto 22px;
+      padding: 0;
+      overflow: visible;
+      border: 0 !important;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    #special-gift-screen .video-frame .scene-video,
+    #hug-screen .video-frame .scene-video,
+    #more-gifts-screen .video-frame .scene-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      border: 0 !important;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* 6. Birthday message formatting */
+    #letter-screen .letter {
+      white-space: pre-line;
+      text-align: left;
+      line-height: 1.8;
+    }
+
+    /* 7 and 8. Question and final page GIFs */
+    #question-screen .question-video,
+    #final-screen .final-video {
+      width: min(78vw, 430px);
+      margin: 8px auto 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    #question-screen .question-video .scene-video,
+    #final-screen .final-video .scene-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    #question-screen button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    ♡　♥　♡　✦　♡　♥　♡
+  </div>
+
+  <main class="app">
+
+    <div class="topline">
+      <span>MADE WITH LOVE</span>
+      <span>♡ BUBU × DUDU ♡</span>
+    </div>
+
+    <!-- PAGE 1: OPENING -->
+    <section class="screen active" id="intro-screen">
+      <article class="card hero-card">
+        <p class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+
+        <div class="video-frame large">
+          <img
+            class="scene-video"
+            src="animations/library/clip_02.gif"
+            alt="Bubu smiling cutely"
+          >
+        </div>
+
+        <div class="sparkles">✧　♡　✧</div>
+
+        <h1>Hey, my Dudu!</h1>
+
+        <p class="lead">
+          Bubu has been planning something very special for you...
+        </p>
+
+        <button class="primary" data-go="pin-screen">
+          OPEN YOUR SURPRISE ♡
+        </button>
+
+        <p class="tiny">Your birthday story starts here</p>
+      </article>
+    </section>
+
+    <!-- PAGE 2: PIN -->
+    <section class="screen" id="pin-screen">
+      <article class="card pin-card">
+        <div class="video-frame small">
+          <img
+            class="scene-video"
+            src="animations/library/clip_01.gif"
+            alt="Bubu with sparkling eyes"
+          >
+        </div>
+
+        <p class="eyebrow">ONLY MY DUDU KNOWS THIS</p>
+
+        <h1>One tiny secret...</h1>
+
+        <p>Enter the special 4-digit PIN 💗</p>
+
+        <div class="pin-dots">
+          <span class="pin-dot">♡</span>
+          <span class="pin-dot">♡</span>
+          <span class="pin-dot">♡</span>
+          <span class="pin-dot">♡</span>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button data-digit="1">1</button>
+          <button data-digit="2">2</button>
+          <button data-digit="3">3</button>
+          <button data-digit="4">4</button>
+          <button data-digit="5">5</button>
+          <button data-digit="6">6</button>
+          <button data-digit="7">7</button>
+          <button data-digit="8">8</button>
+          <button data-digit="9">9</button>
+          <button id="erase">⌫</button>
+          <button data-digit="0">0</button>
+          <button id="submit-pin">♡</button>
+        </div>
+
+        <p class="hint" id="pin-message">
+          A little key to unlock your surprise.
+        </p>
+      </article>
+    </section>
+
+    <!-- PAGE 3: WRONG PASSWORD -->
+    <section class="screen" id="wrong-screen">
+      <article class="card">
+        <p class="eyebrow">OOPS! THAT'S NOT THE SECRET PIN</p>
+
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_24.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Wrong Password!</h1>
+
+        <p class="lead">
+          Hehe! That's not the right answer, Dudu! Try again. 💗
+        </p>
+
+        <button class="primary" id="try-again">
+          TRY AGAIN ♡
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 4: BIRTHDAY CELEBRATION -->
+    <section class="screen" id="birthday-screen">
+      <div class="birthday-decor" aria-hidden="true">
+        <span class="fly balloon balloon-1">🎈</span>
+        <span class="fly heart heart-1">💗</span>
+        <span class="fly balloon balloon-2">🎈</span>
+        <span class="fly heart heart-2">💕</span>
+        <span class="fly balloon balloon-3">🎈</span>
+        <span class="fly heart heart-3">❤️</span>
+        <span class="fly balloon balloon-4">🎈</span>
+        <span class="fly heart heart-4">💖</span>
+        <span class="fly balloon balloon-5">🎈</span>
+        <span class="fly heart heart-5">♡</span>
+        <span class="fly balloon balloon-6">🎈</span>
+      </div>
+
+      <article class="card birthday-card">
+        <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+
+        <div class="video-frame birthday-video">
+          <video autoplay muted loop playsinline preload="auto" class="scene-video">
+            <source src="animations/library/clip_46.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="sparkles">✧　♡　✧　♡　✧</div>
+
+        <h1>Happy Birthday, Srinath!</h1>
+
+        <p class="lead">
+          May your day be as lovely, silly and wonderful as you are.
+        </p>
+
+        <p>Bubu has a whole lot of love and surprises waiting!</p>
+
+        <button class="primary" data-go="kiss-screen">
+          LET THE CELEBRATION BEGIN
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 5: BIRTHDAY KISS (UNCHANGED) -->
+    <section class="screen" id="kiss-screen">
+      <div class="kiss-decor" aria-hidden="true">
+        <span class="party party-1">🎉</span>
+        <span class="party party-2">🎊</span>
+        <span class="party party-3">🎉</span>
+        <span class="party party-4">🎊</span>
+        <span class="party party-5">✨</span>
+        <span class="party party-6">💗</span>
+        <span class="party party-7">🎉</span>
+        <span class="party party-8">🎊</span>
+        <span class="party party-9">💖</span>
+        <span class="party party-10">✨</span>
+        <span class="party party-11">🎉</span>
+        <span class="party party-12">🎊</span>
+      </div>
+
+      <article class="card kiss-card">
+        <p class="eyebrow">A SPECIAL BIRTHDAY KISS FOR YOU</p>
+
+        <div class="video-frame kiss-video">
+          <video autoplay muted loop playsinline preload="auto" class="scene-video">
+            <source src="animations/library/clip_06.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="sparkles">✧　💗　✧　💋　✧</div>
+
+        <p class="eyebrow">FIRST, A BIRTHDAY KISS</p>
+
+        <h1>Mwahhh, Dudu!</h1>
+
+        <p class="lead">
+          A big birthday kiss from your Bubu. Save it carefully! 💗
+        </p>
+
+        <button class="primary love-button" data-go="special-gift-screen">
+          💗 CLICK THE LOVE BUTTON 💗
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 6: SPECIAL GIFT QUESTION -->
+    <section class="screen" id="special-gift-screen">
+      <article class="card">
+        <p class="eyebrow">A LITTLE SECRET FOR MY DUDU</p>
+
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_36.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Mr. Daldaa, I have a special gift for you!</h1>
+
+        <p class="lead">Do you want that gift, Dudu? 💗</p>
+
+        <div class="actions">
+          <button class="primary" data-go="gift-screen">
+            YES, I WANT IT! 🎁
+          </button>
+
+          <button class="secondary" data-go="special-gift-no-screen">
+            NO 🙈
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PAGE 7: SPECIAL GIFT FUNNY NO RESPONSE -->
+    <section class="screen" id="special-gift-no-screen">
+      <article class="card">
+        <p class="eyebrow">BUUUU! YOU CAN'T SAY NO TO BUBU</p>
+
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_43.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Are you sure, Mr. Daldaa?</h1>
+
+        <p class="lead">Muditu vanthu Yes Click panu 😏💗</p>
+
+        <button class="primary" data-go="special-gift-screen">
+          YES, I WANT IT! 🎁
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 8: GIFT -->
+    <section class="screen" id="gift-screen">
+      <article class="card">
+        <div class="emoji-art gift-art gift-box-large">🎁</div>
+
+        <p class="eyebrow">A PRESENT JUST FOR YOU</p>
+
+        <h1>Bubu brought you a gift!</h1>
+
+        <p class="lead">
+          But wait... you have to pull the ribbon first.
+        </p>
+
+        <button class="primary" data-go="gift-open-screen">
+          PULL THE RIBBON 🎀
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 9: GIFT OPENS -->
+    <section class="screen" id="gift-open-screen">
+      <article class="card">
+        <p class="eyebrow">SURPRISE! YOUR GIFT IS OPEN</p>
+
+        <div class="video-frame gift-reveal-video">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_05.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="sparkles">✧　🎀　💗　🎁　✧</div>
+
+        <h1>I'm your biggest gift!</h1>
+
+        <p class="lead">
+          Epdi, en gift pudichirukah? 💗
+        </p>
+
+        <div class="actions">
+          <button class="primary" data-go="hug-screen">
+            HUG BUBU 🤗
+          </button>
+
+          <button class="secondary" data-go="gift-no-screen">
+            PUDIKALA 🙈
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PAGE 10: GIFT NOT LIKED -->
+    <section class="screen" id="gift-no-screen">
+      <article class="card">
+        <p class="eyebrow">AYYO! BUBU IS SAD NOW 🥺</p>
+
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_25.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>En gift pudikalaya? 🥺</h1>
+
+        <p class="lead">Paravala... ippo muditu hug pannu! 💗</p>
+
+        <button class="primary" data-go="gift-open-screen">
+          MUDITU HUG PANNU 🤗
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 11: HUG -->
+    <section class="screen" id="hug-screen">
+      <article class="card">
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_27.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Hug delivered!</h1>
+
+        <p class="lead">
+          No returning this gift. Bubu is staying with you forever.
+        </p>
+
+        <button class="primary" data-go="more-gifts-screen">
+          WANT MORE GIFTS?
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 12: MORE GIFTS -->
+    <section class="screen" id="more-gifts-screen">
+      <article class="card">
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_09.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Want more gifts, Dudu?</h1>
+
+        <p class="lead">
+          Bubu has one more surprise hiding somewhere...
+        </p>
+
+        <div class="actions">
+          <button class="primary" data-go="door-screen">
+            YES, PLEASE! 💗
+          </button>
+
+          <button class="secondary" data-go="more-no-screen">
+            NO
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PAGE 13: FUNNY NO RESPONSE -->
+    <section class="screen" id="more-no-screen">
+      <article class="card">
+        <div class="video-frame large">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_42.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Too late!</h1>
+
+        <p class="lead">
+          Bubu already planned it. You can't escape birthday surprises!
+        </p>
+
+        <button class="primary" data-go="door-screen">
+          OKAY, SHOW ME
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 14: DOOR -->
+    <section class="screen" id="door-screen">
+      <article class="card">
+        <div class="emoji-art">🐼 🤝 🐻‍❄️ 🚪</div>
+
+        <p class="eyebrow">FOLLOW BUBU</p>
+
+        <h1>There's something behind this door...</h1>
+
+        <p class="lead">
+          Bubu takes Dudu's hand. Cut the ribbon and open the door!
+        </p>
+
+        <button class="primary" data-go="bathroom-screen">
+          CUT THE RIBBON ✂️
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 15: BIRTHDAY BATHROOM -->
+    <section class="screen" id="bathroom-screen">
+      <article class="card">
+        <div class="video-frame bathroom-video">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_47.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <p class="eyebrow">THE SECRET ROOM</p>
+
+        <h1>Surprise, Dudu!</h1>
+
+        <p class="lead">
+          A birthday-decorated bathroom, made extra silly and special just for you.
+        </p>
+
+        <button class="primary" data-go="heart-screen">
+          WHAT'S INSIDE THE HEART?
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 16: HEART -->
+    <section class="screen" id="heart-screen">
+      <article class="card">
+        <div class="big-heart">♥</div>
+
+        <p class="eyebrow">BUBU HAS ONE QUESTION</p>
+
+        <h1>Touch the heart...</h1>
+
+        <p class="lead">
+          The most precious thing inside it is...
+        </p>
+
+        <button class="primary" data-go="letter-screen">
+          TAP THE HEART 💗
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 17: PERSONAL BIRTHDAY LETTER -->
+    <section class="screen" id="letter-screen">
+      <article class="card letter-card">
+        <p class="eyebrow">A LITTLE NOTE FOR YOU</p>
+
+        <h1>Dear Dudu,</h1>
+
+        <p class="letter">Happy Birthday Mr. Daldaa❤️🫂
+Stay happy always 🤗
+Yepothum unah tholla panna na irupan😁
+U are the one and only soul i like the most and trust the most🫂❤️
+evolo years ne ilama iruthuta aana ethuku aprm one day kuda ne ilama iruka matta🥹🫂
+Stay with me always 🥹🫂
+enoda thangathuku aasa pattathula kedaikanum nu pray panikura🫂✨
+Seikaram settle agumga Mr. daldaa, apo dha namba next birthday ku foreign po mudiyum😁🫂❤️
+Hate u da Daldaa😘🫂.
+Yepdi en gift pudichirukah 😁</p>
+
+        <p class="script">With lots of love, Bubu ♡</p>
+
+        <button class="primary" data-go="question-screen">
+          ONE LAST THING...
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 18: LOVE QUESTION -->
+    <section class="screen" id="question-screen">
+      <article class="card">
+        <div class="video-frame question-video">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_21.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <h1>Will you keep Bubu forever?</h1>
+
+        <p class="lead">
+          Choose wisely, Dudu. Bubu is watching! 👀
+        </p>
+
+        <div class="actions">
+          <button class="primary" data-go="final-screen">
+            YES, ALWAYS! 💗
+          </button>
+
+          <button class="secondary" type="button" disabled aria-disabled="true">
+            NO 🙈
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- PAGE 19: FUNNY LOVE RESPONSE -->
+    <section class="screen" id="question-no-screen">
+      <article class="card">
+        <div class="emoji-art">🥺 💔 🐼</div>
+
+        <h1>Wait... WHAT?</h1>
+
+        <p class="lead">
+          Bubu is giving you one more chance. Try that answer again!
+        </p>
+
+        <button class="primary" data-go="question-screen">
+          OKAY, ASK AGAIN
+        </button>
+      </article>
+    </section>
+
+    <!-- PAGE 20: FINAL -->
+    <section class="screen" id="final-screen">
+      <article class="card">
+        <div class="video-frame final-video">
+          <video class="scene-video" autoplay muted loop playsinline preload="auto">
+            <source src="animations/library/clip_39.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <p class="eyebrow">THE END... BUT NOT THE LOVE</p>
+
+        <h1>Happy Birthday, Srinath!</h1>
+
+        <p class="lead">
+          Lots of hugs, kisses and happiness from your Bubu.
+        </p>
+
+        <p>Stay happy. Stay amazing. And don't forget your Bubu. ♡</p>
+
+        <button class="primary" id="restart">
+          WATCH OUR STORY AGAIN ↻
+        </button>
+      </article>
+    </section>
+
+    <footer>
+      made with ♡ for Dudu
+      <span>·</span>
+      <a href="animations-preview.html">view animation collection</a>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
